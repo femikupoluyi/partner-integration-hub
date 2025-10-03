@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner & Ecosystem Integration Hub - GrandPro HMSO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #60a5fa;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #0f172a;
+            --sidebar-bg: #1e293b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e5e7eb;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--sidebar-bg) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: var(--secondary-color) !important;
+            font-weight: 700;
+        }
+
+        .container-fluid {
+            padding: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--sidebar-bg);
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid #374151;
+            padding: 20px;
+        }
+
+        .card-title {
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-change {
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .stat-change.positive {
+            color: var(--success-color);
+        }
+
+        .stat-change.negative {
+            color: var(--danger-color);
+        }
+
+        /* Partner Cards */
+        .partner-card {
+            background: var(--sidebar-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .partner-card:hover {
+            transform: translateX(5px);
+        }
+
+        .partner-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+
+        .partner-badge.insurance {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .partner-badge.pharmacy {
+            background: #10b981;
+            color: white;
+        }
+
+        .partner-badge.telemedicine {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .partner-badge.government {
+            background: #ef4444;
+            color: white;
+        }
+
+        .partner-badge.ngo {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        /* Tables */
+        .table {
+            color: #e5e7eb;
+        }
+
+        .table thead {
+            border-bottom: 2px solid #374151;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            background: #374151;
+            border: 1px solid #4b5563;
+            color: #e5e7eb;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: #374151;
+            border-color: var(--secondary-color);
+            color: #e5e7eb;
+            box-shadow: 0 0 0 0.25rem rgba(96, 165, 250, 0.25);
+        }
+
+        /* Navigation Pills */
+        .nav-pills .nav-link {
+            color: #9ca3af;
+            border-radius: 8px;
+            padding: 10px 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        /* Status Badges */
+        .badge-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .badge-active {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .badge-pending {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .badge-failed {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Integration Status */
+        .integration-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.connected {
+            background: var(--success-color);
+        }
+
+        .status-indicator.pending {
+            background: var(--warning-color);
+        }
+
+        .status-indicator.failed {
+            background: var(--danger-color);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Modal */
+        .modal-content {
+            background: var(--sidebar-bg);
+            color: #e5e7eb;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #374151;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #374151;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #374151;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            border: 2px solid var(--sidebar-bg);
+        }
+
+        /* Loading Spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner-border {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-diagram-3"></i> Partner Integration Hub
+            </a>
+            <span class="text-muted ms-auto">GrandPro HMSO</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <!-- Statistics Row -->
+        <div class="row mb-4">
+            <div class="col-md-2">
+                <div class="stat-card">
+                    <div class="stat-label">Insurance Partners</div>
+                    <div class="stat-value" id="insuranceCount">0</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> Active
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stat-card">
+                    <div class="stat-label">Pharmacy Partners</div>
+                    <div class="stat-value" id="pharmacyCount">0</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> Connected
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stat-card">
+                    <div class="stat-label">Telemedicine</div>
+                    <div class="stat-value" id="telemedicineCount">0</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> Providers
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stat-card">
+                    <div class="stat-label">Gov Agencies</div>
+                    <div class="stat-value" id="governmentCount">0</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> Reporting
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stat-card">
+                    <div class="stat-label">NGO Partners</div>
+                    <div class="stat-value" id="ngoCount">0</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> Programs
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stat-card">
+                    <div class="stat-label">Total Claims</div>
+                    <div class="stat-value" id="claimsCount">0</div>
+                    <div class="stat-change">
+                        <i class="bi bi-clock"></i> Processing
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Pills -->
+        <ul class="nav nav-pills mb-4" id="mainTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#insurance">
+                    <i class="bi bi-shield-check"></i> Insurance & HMO
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#pharmacy">
+                    <i class="bi bi-capsule"></i> Pharmacy & Suppliers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#telemedicine">
+                    <i class="bi bi-camera-video"></i> Telemedicine
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#government">
+                    <i class="bi bi-building"></i> Government & NGO
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#integration-logs">
+                    <i class="bi bi-activity"></i> Integration Logs
+                </a>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Insurance Tab -->
+            <div class="tab-pane fade show active" id="insurance">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title">Insurance Claims</h5>
+                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitClaimModal">
+                                    <i class="bi bi-plus-circle"></i> Submit Claim
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-striped" id="claimsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Claim #</th>
+                                                <th>Partner</th>
+                                                <th>Patient</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title">Insurance Partners</h5>
+                            </div>
+                            <div class="card-body" id="insurancePartnersList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pharmacy Tab -->
+            <div class="tab-pane fade" id="pharmacy">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title">Drug Catalog & Orders</h5>
+                                <div>
+                                    <button class="btn btn-primary btn-sm" onclick="searchDrugs()">
+                                        <i class="bi bi-search"></i> Search Drugs
+                                    </button>
+                                    <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#placeOrderModal">
+                                        <i class="bi bi-cart-plus"></i> Place Order
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" id="drugSearch" placeholder="Search for drugs...">
+                                </div>
+                                <div id="drugCatalog"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title">Recent Orders</h5>
+                            </div>
+                            <div class="card-body" id="recentOrders"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telemedicine Tab -->
+            <div class="tab-pane fade" id="telemedicine">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title">Telemedicine Sessions</h5>
+                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#scheduleSessionModal">
+                                    <i class="bi bi-calendar-plus"></i> Schedule Session
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-striped" id="sessionsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Session ID</th>
+                                                <th>Provider</th>
+                                                <th>Patient</th>
+                                                <th>Type</th>
+                                                <th>Scheduled</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title">Telemedicine Providers</h5>
+                            </div>
+                            <div class="card-body" id="telemedicineProvidersList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Government & NGO Tab -->
+            <div class="tab-pane fade" id="government">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title">Compliance Reports</h5>
+                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#submitReportModal">
+                                    <i class="bi bi-file-earmark-arrow-up"></i> Submit Report
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-striped" id="reportsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Agency</th>
+                                                <th>Report Type</th>
+                                                <th>Period</th>
+                                                <th>Deadline</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title">Agencies & NGOs</h5>
+                            </div>
+                            <div class="card-body" id="agenciesList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integration Logs Tab -->
+            <div class="tab-pane fade" id="integration-logs">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Integration Activity Logs</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <select class="form-select" id="logPartnerType">
+                                    <option value="">All Partners</option>
+                                    <option value="insurance">Insurance</option>
+                                    <option value="pharmacy">Pharmacy</option>
+                                    <option value="telemedicine">Telemedicine</option>
+                                    <option value="government">Government</option>
+                                    <option value="ngo">NGO</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="logStatus">
+                                    <option value="">All Status</option>
+                                    <option value="success">Success</option>
+                                    <option value="failure">Failed</option>
+                                    <option value="timeout">Timeout</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-primary" onclick="loadIntegrationLogs()">
+                                    <i class="bi bi-funnel"></i> Filter
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timeline" id="integrationLogs"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Submit Claim Modal -->
+    <div class="modal fade" id="submitClaimModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Submit Insurance Claim</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="claimForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Claim Number</label>
+                                <input type="text" class="form-control" name="claim_number" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Insurance Partner</label>
+                                <select class="form-select" name="partner_id" required>
+                                    <option value="">Select Partner</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Policy Number</label>
+                                <input type="text" class="form-control" name="policy_number" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Claim Amount</label>
+                                <input type="number" class="form-control" name="claim_amount" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Claim Type</label>
+                                <select class="form-select" name="claim_type" required>
+                                    <option value="outpatient">Outpatient</option>
+                                    <option value="inpatient">Inpatient</option>
+                                    <option value="emergency">Emergency</option>
+                                    <option value="surgery">Surgery</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Diagnosis Code</label>
+                                <input type="text" class="form-control" name="diagnosis_code" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitClaim()">Submit Claim</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
